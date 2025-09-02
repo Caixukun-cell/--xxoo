@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- 主色调：优雅的深青色 -->
+    <color name="primary">#FF6200EE</color>
+    <color name="primary_variant">#FF3700B3</color>
+    <color name="primary_light">#4ECDC4</color>
+    
+    <!-- 次要色调：温暖的橙色 -->
+    <color name="secondary">#FF03DAC5</color>
+    <color name="secondary_variant">#FF018786</color>
+    
+    <!-- 背景色：柔和的渐变色 -->
+    <color name="background_start">#F8F9FA</color>
+    <color name="background_end">#E9ECEF</color>
+    
+    <!-- 状态颜色 -->
+    <color name="success">#FF4CAF50</color>
+    <color name="warning">#FFFFC107</color>
+    <color name="danger">#FFF44336</color>
+    
+    <!-- 中性色调 -->
+    <color name="neutral">#FF666666</color>
+    <color name="neutral_light">#ADB5BD</color>
+    <color name="border">#FFCCCCCC</color>
+    
+    <!-- 提示效果颜色 -->
+    <color name="hint_glow">#3303DAC5</color>
+    <color name="hint_shadow">#1A000000</color>
+    
+    <color name="ic_launcher_background">#FFFFFF</color>
+    
+    <color name="background_blue">#FF2196F3</color>
+    <color name="background_green">#FF4CAF50</color>
+    <color name="background_purple">#FF9C27B0</color>
+</resources>

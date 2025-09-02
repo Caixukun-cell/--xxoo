@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XXOO游戏</string>
+    <string name="game_title">XXOO游戏</string>
+    <string name="game_description">一个有趣的策略游戏</string>
+    <string name="game_rules">游戏规则：\n1. 每行每列X和O的数量必须相等\n2. 不能有三个连续相同的符号\n3. 每行每列不能完全相同</string>
+    <string name="new_game">新游戏</string>
+    <string name="clear">清除</string>
+    <string name="check">检查</string>
+    <string name="hint">提示</string>
+    <string name="undo">撤销</string>
+    <string name="redo">重做</string>
+    <string name="settings">设置</string>
+    <string name="select_difficulty">选择难度</string>
+    <string name="easy_mode">简单模式 (6×6)</string>
+    <string name="normal_mode">普通模式 (8×8)</string>
+    <string name="hard_mode">困难模式 (10×10)</string>
+    <string name="background_color">背景颜色</string>
+    <string name="background_music">背景音乐</string>
+    <string name="music_volume">音量</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_purple">紫色</string>
+    <string name="music_peaceful">轻松音乐</string>
+    <string name="music_energetic">活力音乐</string>
+    <string name="music_none">关闭音乐</string>
+    <string name="add_music">添加音乐</string>
+    <string name="delete_music">删除音乐</string>
+    <string name="save_settings">保存设置</string>
+    <string name="message_fill_all">请填满所有格子</string>
+    <string name="message_success">恭喜！答案正确！</string>
+    <string name="message_incorrect">答案不正确，请继续尝试</string>
+    <string name="message_hint_max">提示次数已用完</string>
+    <string name="message_all_filled">所有格子都已填满</string>
+    <string name="message_hint_used">已使用%1$d次提示，在第%2$d行第%3$d列填入%4$s</string>
+</resources>

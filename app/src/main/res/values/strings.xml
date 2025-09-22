@@ -8,6 +8,7 @@
     <string name="clear">清除</string>
     <string name="check">检查</string>
     <string name="hint">提示</string>
+    <string name="music">音乐</string>
     <string name="undo">撤销</string>
     <string name="redo">重做</string>
     <string name="settings">设置</string>
@@ -15,22 +16,41 @@
     <string name="easy_mode">简单模式 (6×6)</string>
     <string name="normal_mode">普通模式 (8×8)</string>
     <string name="hard_mode">困难模式 (10×10)</string>
+    
+    <!-- 主题设置 -->
+    <string name="theme_settings">主题设置</string>
+    <string name="theme_description">个性化您的游戏体验</string>
+    <string name="dark_mode">暗色模式</string>
+    
+    <!-- 背景设置 -->
     <string name="background_color">背景颜色</string>
-    <string name="background_music">背景音乐</string>
-    <string name="music_volume">音量</string>
+    <string name="background_description">选择您喜欢的背景色调</string>
     <string name="color_blue">蓝色</string>
     <string name="color_green">绿色</string>
     <string name="color_purple">紫色</string>
+    
+    <!-- 音乐设置 -->
+    <string name="background_music">背景音乐</string>
+    <string name="music_description">自定义您的游戏音效体验</string>
+    <string name="music_volume">音量</string>
     <string name="music_peaceful">轻松音乐</string>
     <string name="music_energetic">活力音乐</string>
     <string name="music_none">关闭音乐</string>
     <string name="add_music">添加音乐</string>
     <string name="delete_music">删除音乐</string>
     <string name="save_settings">保存设置</string>
+    
+    <!-- 游戏消息 -->
     <string name="message_fill_all">请填满所有格子</string>
     <string name="message_success">恭喜！答案正确！</string>
     <string name="message_incorrect">答案不正确，请继续尝试</string>
     <string name="message_hint_max">提示次数已用完</string>
     <string name="message_all_filled">所有格子都已填满</string>
     <string name="message_hint_used">已使用%1$d次提示，在第%2$d行第%3$d列填入%4$s</string>
+    
+    <!-- 可访问性描述 -->
+    <string name="content_description_game_board">游戏面板</string>
+    <string name="content_description_settings_button">设置按钮</string>
+    <string name="content_description_new_game_button">开始新游戏</string>
+    <string name="content_description_music_control">音乐控制</string>
 </resources>

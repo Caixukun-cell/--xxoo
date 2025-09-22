@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Firebase Realtime Database rules
+-keepattributes Signature
+
+# Keep all model classes in the com.example.myapplication package
+-keepclassmembers class com.example.myapplication.** {
+  *;
+}

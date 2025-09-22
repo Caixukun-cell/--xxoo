@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material Design 3 颜色别名 - 夜间模式 -->
+    <color name="md_theme_primary">@color/md_theme_dark_primary</color>
+    <color name="md_theme_onPrimary">@color/md_theme_dark_onPrimary</color>
+    <color name="md_theme_primaryContainer">@color/md_theme_dark_primaryContainer</color>
+    <color name="md_theme_onPrimaryContainer">@color/md_theme_dark_onPrimaryContainer</color>
+    
+    <color name="md_theme_secondary">@color/md_theme_dark_secondary</color>
+    <color name="md_theme_onSecondary">@color/md_theme_dark_onSecondary</color>
+    <color name="md_theme_secondaryContainer">@color/md_theme_dark_secondaryContainer</color>
+    <color name="md_theme_onSecondaryContainer">@color/md_theme_dark_onSecondaryContainer</color>
+    
+    <color name="md_theme_tertiary">@color/md_theme_dark_tertiary</color>
+    <color name="md_theme_onTertiary">@color/md_theme_dark_onTertiary</color>
+    <color name="md_theme_tertiaryContainer">@color/md_theme_dark_tertiaryContainer</color>
+    <color name="md_theme_onTertiaryContainer">@color/md_theme_dark_onTertiaryContainer</color>
+    
+    <color name="md_theme_background">@color/md_theme_dark_background</color>
+    <color name="md_theme_onBackground">@color/md_theme_dark_onBackground</color>
+    <color name="md_theme_surface">@color/md_theme_dark_surface</color>
+    <color name="md_theme_onSurface">@color/md_theme_dark_onSurface</color>
+    <color name="md_theme_surfaceVariant">@color/md_theme_dark_surfaceVariant</color>
+    <color name="md_theme_onSurfaceVariant">@color/md_theme_dark_onSurfaceVariant</color>
+    
+    <color name="md_theme_outline">@color/md_theme_dark_outline</color>
+    <color name="md_theme_outlineVariant">@color/md_theme_dark_outlineVariant</color>
+    
+    <!-- Material Design 3 错误颜色 - 夜间模式 -->
+    <color name="md_theme_error">#FFB4AB</color>
+    <color name="md_theme_onError">#690005</color>
+    <color name="md_theme_errorContainer">#93000A</color>
+    <color name="md_theme_onErrorContainer">#FFDAD6</color>
+</resources> 

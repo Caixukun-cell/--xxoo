@@ -4,7 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gradient_background">
+    android:background="@drawable/gradient_background"
+    android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -30,47 +31,47 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="4dp"
+                    style="@style/Widget.MyApp.CardView"
                     app:strokeWidth="1dp"
-                    app:strokeColor="@color/primary"
-                    style="@style/Widget.Material3.CardView.Elevated">
+                    app:strokeColor="?attr/colorOutlineVariant">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="24dp">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/game_title"
-                            android:textSize="32sp"
-                            android:textStyle="bold"
+                            android:textAppearance="?attr/textAppearanceHeadlineLarge"
                             android:gravity="center"
-                            android:textColor="@color/primary_variant"
+                            android:textColor="?attr/colorOnSurface"
                             android:layout_marginBottom="12dp"/>
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/game_description"
-                            android:textSize="16sp"
-                            android:textColor="@color/neutral"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
+                            android:textColor="?attr/colorOnSurfaceVariant"
                             android:gravity="center"
-                            android:layout_marginBottom="12dp"/>
+                            android:layout_marginBottom="16dp"/>
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/game_rules"
-                            android:textSize="14sp"
-                            android:textColor="@color/neutral"
-                            android:layout_marginStart="24dp"
-                            android:layout_marginEnd="24dp"/>
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginEnd="16dp"/>
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
@@ -86,99 +87,162 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- 消息显示卡片 -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/messageCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                style="@style/Widget.MyApp.CardView"
+                app:strokeWidth="3dp"
+                app:strokeColor="?attr/colorError"
+                app:cardBackgroundColor="?attr/colorErrorContainer"
+                app:cardElevation="12dp">
+
+                <TextView
+                    android:id="@+id/messageText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                    android:textColor="#000000"
+                    android:textStyle="bold"
+                    android:padding="24dp"
+                    android:minHeight="80dp"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 功能按钮卡片 -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/buttonsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                style="@style/Widget.Material3.CardView.Elevated">
+                style="@style/Widget.MyApp.CardView">
 
-                <HorizontalScrollView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:scrollbars="none"
-                    android:padding="8dp">
+                    android:orientation="vertical"
+                    android:padding="12dp">
 
-                    <com.google.android.material.chip.ChipGroup
-                        android:layout_width="wrap_content"
+                    <!-- 第一行：主要功能按钮 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        app:singleLine="true"
-                        app:chipSpacingHorizontal="8dp">
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="6dp">
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/newGameButton"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
                             android:text="@string/new_game"
-                            app:chipIcon="@android:drawable/ic_menu_rotate"
-                            app:chipIconTint="@color/primary"
-                            app:rippleColor="@color/primary"
-                            style="@style/Widget.Material3.Chip.Suggestion"/>
+                            app:chipIcon="@drawable/ic_refresh"
+                            style="@style/Widget.MyApp.Chip.Compact"
+                            app:chipBackgroundColor="?attr/colorPrimaryContainer"
+                            app:chipIconTint="?attr/colorOnPrimaryContainer"/>
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/clearButton"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
                             android:text="@string/clear"
                             app:chipIcon="@android:drawable/ic_menu_delete"
-                            app:chipIconTint="@color/secondary"
-                            app:rippleColor="@color/secondary"
-                            style="@style/Widget.Material3.Chip.Suggestion"/>
+                            style="@style/Widget.MyApp.Chip.Compact"
+                            app:chipBackgroundColor="?attr/colorSecondaryContainer"
+                            app:chipIconTint="?attr/colorOnSecondaryContainer"/>
+
+                    </LinearLayout>
+
+                    <!-- 第二行：检查和提示按钮 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="6dp">
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/checkButton"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
                             android:text="@string/check"
                             app:chipIcon="@android:drawable/ic_menu_search"
-                            app:chipIconTint="@color/success"
-                            app:rippleColor="@color/success"
-                            style="@style/Widget.Material3.Chip.Suggestion"/>
+                            style="@style/Widget.MyApp.Chip.Compact"
+                            app:chipBackgroundColor="?attr/colorTertiaryContainer"
+                            app:chipIconTint="?attr/colorOnTertiaryContainer"/>
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/hintButton"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
                             android:text="@string/hint"
                             app:chipIcon="@android:drawable/ic_menu_help"
-                            app:chipIconTint="@color/warning"
-                            app:rippleColor="@color/warning"
-                            style="@style/Widget.Material3.Chip.Suggestion"/>
+                            style="@style/Widget.MyApp.Chip.Compact"
+                            app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                            app:chipIconTint="?attr/colorOnSurfaceVariant"/>
 
-                    </com.google.android.material.chip.ChipGroup>
-                </HorizontalScrollView>
+                    </LinearLayout>
+
+                    <!-- 第三行：其他功能按钮 -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            app:singleLine="true"
+                            app:chipSpacingHorizontal="8dp">
+
+                                                         <com.google.android.material.chip.Chip
+                                android:id="@+id/musicButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/music"
+                                app:chipIcon="@android:drawable/ic_media_play"
+                                style="@style/Widget.MyApp.Chip.Compact"
+                                app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                                app:chipIconTint="?attr/colorOnSurfaceVariant"/>
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/firebaseTestButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Firebase测试"
+                                app:chipIcon="@android:drawable/ic_menu_manage"
+                                style="@style/Widget.MyApp.Chip.Compact"
+                                app:chipBackgroundColor="?attr/colorSurfaceVariant"
+                                app:chipIconTint="?attr/colorOnSurfaceVariant"/>
+
+                        </com.google.android.material.chip.ChipGroup>
+
+                    </HorizontalScrollView>
+
+                </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- 操作按钮卡片 -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/gameBoardCard"
+                android:id="@+id/actionButtonsCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/primary"
-                style="@style/Widget.Material3.CardView.Elevated">
-
-                <com.example.myapplication.GameBoardView
-                    android:id="@+id/gameBoard"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="12dp"/>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/controlsCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                style="@style/Widget.Material3.CardView.Elevated">
+                style="@style/Widget.MyApp.CardView">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -189,39 +253,71 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/undoButton"
+                        style="@style/Widget.Material3.Button.IconButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/undo"
                         android:layout_marginEnd="8dp"
-                        app:icon="@android:drawable/ic_menu_revert"
-                        app:iconGravity="textStart"
-                        style="@style/Widget.Material3.Button.TonalButton"/>
+                        app:icon="@drawable/ic_undo"
+                        android:contentDescription="撤销"
+                        app:iconTint="?attr/colorOnSurface"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/redoButton"
+                        style="@style/Widget.Material3.Button.IconButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/redo"
+                        android:layout_marginEnd="16dp"
+                        app:icon="@drawable/ic_redo"
+                        android:contentDescription="重做"
+                        app:iconTint="?attr/colorOnSurface"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/multiplayerButton"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="多人游戏"
+                        app:icon="@android:drawable/ic_menu_share"
+                        android:textSize="12sp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/leaderboardButton"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:layout_marginStart="8dp"
-                        app:icon="@android:drawable/ic_menu_rotate"
-                        app:iconGravity="textStart"
-                        style="@style/Widget.Material3.Button.TonalButton"/>
+                        android:text="排行榜"
+                        app:icon="@android:drawable/ic_menu_sort_by_size"
+                        android:textSize="12sp"/>
 
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                android:id="@+id/messageText"
+            <!-- 游戏面板卡片 -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/gameBoardCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textSize="16sp"
-                android:textColor="@color/neutral"
-                android:background="@drawable/message_background"
-                android:padding="16dp"
-                android:layout_margin="8dp"
-                android:elevation="4dp"
-                android:visibility="gone"/>
+                android:layout_marginBottom="16dp"
+                style="@style/Widget.MyApp.CardView"
+                app:strokeWidth="2dp"
+                app:strokeColor="?attr/colorPrimary"
+                app:cardElevation="8dp">
+
+                <com.example.myapplication.GameBoardView
+                    android:id="@+id/gameBoard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 控制按钮卡片 -->
+
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

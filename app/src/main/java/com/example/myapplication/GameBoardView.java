@@ -21,135 +21,227 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameBoardView extends View {
+    // 格子内边距
     private static final float CELL_PADDING = 4f;
+    // 最大历史记录数
     private static final int MAX_HISTORY = 50; // 最大历史记录数
     
+    // 棋盘大小
     private int boardSize = 8; // 默认大小，可以通过setBoardSize修改
+    // 棋盘背景画笔
     private Paint boardPaint;
+    // X画笔
     private Paint xPaint;
+    // O画笔
     private Paint oPaint;
+    // 文本画笔
     private Paint textPaint;
+    // 标题画笔
     private Paint headerPaint;
+    // 边框画笔
     private Paint borderPaint;
+    // 警告画笔
     private Paint warningPaint;
+    // 危险画笔
     private Paint dangerPaint;
+    // 成功画笔
     private Paint successPaint;
+    // 提示发光画笔
     private Paint hintGlowPaint;
     
+    // 格子大小
     private float cellSize;
+    // 标题大小
     private float headerSize;
+    // 棋盘
     private Cell[][] board;
+    // X计数
     private int[] rowXCount;
+    // O计数
     private int[] rowOCount;
+    // X计数
     private int[] colXCount;
+    // O计数
     private int[] colOCount;
+    // 单元格点击监听器
     private OnCellClickListener listener;
+    // 提示位置
     private final int[] hintPosition = {-1, -1}; // 存储提示位置
+    // 提示发光半径
     private float hintGlowRadius = 0f;
+    // 提示动画
     private ValueAnimator hintAnimator;
+    // 历史记录
     private List<BoardState> history;
+    // 当前历史记录索引
     private int currentHistoryIndex;
+    // 是否正在恢复状态
     private boolean isRestoringState;
+    // 上次修改行
     private int lastModifiedRow = -1;
+    // 上次修改列
     private int lastModifiedCol = -1;
 
+    // 构造函数
     public GameBoardView(Context context) {
         super(context);
+        // 初始化
         init();
     }
 
+    // 构造函数
     public GameBoardView(Context context, AttributeSet attrs) {
         super(context, attrs);
         init();
     }
 
+    // 初始化
     private void init() {
+        // 初始化棋盘背景画笔
         boardPaint = new Paint();
+        // 设置棋盘背景颜色
         boardPaint.setColor(ContextCompat.getColor(getContext(), R.color.white));
         boardPaint.setStyle(Paint.Style.FILL);
 
+        // 初始化X画笔
         xPaint = new Paint();
+        // 设置X颜色
         xPaint.setColor(ContextCompat.getColor(getContext(), R.color.primary));
+        // 设置X字体大小
         xPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 24, 
             getResources().getDisplayMetrics()));
+        // 设置X对齐方式
         xPaint.setTextAlign(Paint.Align.CENTER);
+        // 设置X样式
         xPaint.setStyle(Paint.Style.FILL);
+        // 设置X粗体
         xPaint.setFakeBoldText(true);
 
+        // 初始化O画笔
         oPaint = new Paint();
+        // 设置O颜色
         oPaint.setColor(ContextCompat.getColor(getContext(), R.color.secondary));
+        // 设置O字体大小
         oPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 24,
             getResources().getDisplayMetrics()));
+        // 设置O对齐方式
         oPaint.setTextAlign(Paint.Align.CENTER);
+        // 设置O样式
         oPaint.setStyle(Paint.Style.FILL);
+        // 设置O粗体
         oPaint.setFakeBoldText(true);
 
+        // 初始化文本画笔
         textPaint = new Paint();
+        // 设置文本颜色
         textPaint.setColor(ContextCompat.getColor(getContext(), R.color.primary_variant));
+        // 设置文本字体大小
         textPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14,
             getResources().getDisplayMetrics()));
+        // 设置文本对齐方式
         textPaint.setTextAlign(Paint.Align.CENTER);
+        // 设置文本粗体
         textPaint.setFakeBoldText(true);
+        // 设置文本字体
         textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
 
+        // 初始化标题画笔
         headerPaint = new Paint();
+        // 设置标题颜色
         headerPaint.setColor(ContextCompat.getColor(getContext(), R.color.neutral));
+        // 设置标题透明度
         headerPaint.setAlpha(10); // 降低背景透明度，让文字更醒目
+        // 设置标题样式
         headerPaint.setStyle(Paint.Style.FILL);
 
+        // 初始化边框画笔
         borderPaint = new Paint();
+        // 设置边框颜色
         borderPaint.setColor(ContextCompat.getColor(getContext(), R.color.border));
+        // 设置边框样式
         borderPaint.setStyle(Paint.Style.STROKE);
+        // 设置边框宽度
         borderPaint.setStrokeWidth(2f);
 
+        // 初始化警告画笔
         warningPaint = new Paint();
+        // 设置警告颜色
         warningPaint.setColor(ContextCompat.getColor(getContext(), R.color.warning));
+        // 设置警告样式
         warningPaint.setStyle(Paint.Style.STROKE);
+        // 设置警告宽度
         warningPaint.setStrokeWidth(4f);
 
+        // 初始化危险画笔
         dangerPaint = new Paint();
+        // 设置危险颜色
         dangerPaint.setColor(ContextCompat.getColor(getContext(), R.color.danger));
+        // 设置危险样式
         dangerPaint.setStyle(Paint.Style.STROKE);
+        // 设置危险宽度
         dangerPaint.setStrokeWidth(4f);
 
+        // 初始化成功画笔
         successPaint = new Paint();
+        // 设置成功颜色
         successPaint.setColor(ContextCompat.getColor(getContext(), R.color.success));
+        // 设置成功样式
         successPaint.setStyle(Paint.Style.STROKE);
+        // 设置成功宽度
         successPaint.setStrokeWidth(4f);
 
+        // 初始化提示发光画笔
         hintGlowPaint = new Paint();
+        // 设置提示发光样式
         hintGlowPaint.setStyle(Paint.Style.FILL);
 
+        // 初始化棋盘
         board = new Cell[boardSize][boardSize];
+        // 初始化棋盘
         for (int i = 0; i < boardSize; i++) {
             for (int j = 0; j < boardSize; j++) {
                 board[i][j] = new Cell();
             }
         }
 
+        // 初始化X计数
         rowXCount = new int[boardSize];
+        // 初始化O计数
         rowOCount = new int[boardSize];
+        // 初始化X计数
         colXCount = new int[boardSize];
+        // 初始化O计数
         colOCount = new int[boardSize];
 
-        // 确保视图可以接收点击事件
+        // 设置视图可以接收点击事件
         setClickable(true);
+        // 设置视图可以接收焦点
         setFocusable(true);
 
+        // 初始化历史记录
         history = new ArrayList<>();
+        // 初始化当前历史记录索引
         currentHistoryIndex = -1;
+        // 初始化是否正在恢复状态
         isRestoringState = false;
     }
 
+    // 测量视图大小
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        // 获取宽度
         int width = MeasureSpec.getSize(widthMeasureSpec);
+        // 设置标题大小
         headerSize = width / 10f;
+        // 设置单元格大小
         cellSize = (width - headerSize) / boardSize;
+        // 设置高度
         int height = (int) (headerSize + cellSize * boardSize);
+        // 设置视图大小
         setMeasuredDimension(width, height);
     }
 
+    // 绘制视图
     @SuppressLint("DrawAllocation")
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
@@ -157,17 +249,24 @@ public class GameBoardView extends View {
 
         // 绘制列标题
         for (int j = 0; j < boardSize; j++) {
+            // 设置X
             float x = headerSize + j * cellSize;
+            // 设置Y
             float y = 0;
+            // 绘制标题
             drawHeader(canvas, x, y, colXCount[j], colOCount[j], true);
             
             // 检查列状态并绘制提示
             HeaderStatus colStatus = checkColumnStatus(j);
+            // 如果列状态为成功，绘制成功背景
             if (colStatus == HeaderStatus.SUCCESS) {
+                // 绘制成功背景
                 canvas.drawRect(x + CELL_PADDING, CELL_PADDING,
                         x + cellSize - CELL_PADDING, headerSize - CELL_PADDING, successPaint);
             } else if (colStatus != HeaderStatus.NORMAL) {
+                // 设置画笔
                 Paint paint = colStatus == HeaderStatus.WARNING ? warningPaint : dangerPaint;
+                // 绘制背景
                 canvas.drawRect(x + CELL_PADDING, CELL_PADDING,
                         x + cellSize - CELL_PADDING, headerSize - CELL_PADDING, paint);
             }
@@ -181,11 +280,15 @@ public class GameBoardView extends View {
             
             // 检查行状态并绘制提示
             HeaderStatus rowStatus = checkRowStatus(i);
+            // 如果行状态为成功，绘制成功背景
             if (rowStatus == HeaderStatus.SUCCESS) {
+                // 绘制成功背景
                 canvas.drawRect(CELL_PADDING, y + CELL_PADDING,
                         headerSize - CELL_PADDING, y + cellSize - CELL_PADDING, successPaint);
             } else if (rowStatus != HeaderStatus.NORMAL) {
+                // 设置画笔
                 Paint paint = rowStatus == HeaderStatus.WARNING ? warningPaint : dangerPaint;
+                // 绘制背景
                 canvas.drawRect(CELL_PADDING, y + CELL_PADDING,
                         headerSize - CELL_PADDING, y + cellSize - CELL_PADDING, paint);
             }
@@ -193,7 +296,9 @@ public class GameBoardView extends View {
 
         // 绘制棋盘格子
         for (int i = 0; i < boardSize; i++) {
+            // 绘制棋盘格子
             for (int j = 0; j < boardSize; j++) {
+                // 设置左上角
                 float left = headerSize + j * cellSize + CELL_PADDING;
                 float top = headerSize + i * cellSize + CELL_PADDING;
                 float right = left + cellSize - 2 * CELL_PADDING;
@@ -262,6 +367,7 @@ public class GameBoardView extends View {
         }
     }
 
+    // 绘制标题
     private void drawHeader(Canvas canvas, float x, float y, int xCount, int oCount, boolean isColumn) {
         float size = isColumn ? cellSize : headerSize;
         float otherSize = isColumn ? headerSize : cellSize;
@@ -287,15 +393,25 @@ public class GameBoardView extends View {
         float xTextY = y + otherSize * 0.35f;
         float oTextY = y + otherSize * 0.75f;
         
+        // 设置文本对齐方式
         textPaint.setTextAlign(Paint.Align.CENTER);
+        // 设置X
         float centerX = x + size / 2;
+        // 绘制X
         canvas.drawText(xText, centerX, xTextY + textOffset, textPaint);
+        // 绘制O
         canvas.drawText(oText, centerX, oTextY + textOffset, textPaint);
     }
 
+    // 处理触摸事件
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (!isEnabled()) {
+            return false; // 如果视图被禁用，不处理触摸事件
+        }
+        
+        // 如果触摸事件为抬起，处理点击事件
         if (event.getAction() == MotionEvent.ACTION_UP) {
             float x = event.getX();
             float y = event.getY();
@@ -314,6 +430,7 @@ public class GameBoardView extends View {
         return true; // 返回true表示我们已经处理了这个事件
     }
 
+    // 设置单元格值
     public void setCellValue(int row, int col, String value) {
         if (row < 0 || row >= boardSize || col < 0 || col >= boardSize) {
             return;
@@ -347,6 +464,7 @@ public class GameBoardView extends View {
         // 更新值
         board[row][col].value = value;
 
+        // 如果值不为空，更新计数
         if (value != null) {
             if (value.equals("X")) {
                 rowXCount[row]++;
@@ -382,7 +500,7 @@ public class GameBoardView extends View {
                 lastModifiedCol = col;
             } else {
                 // 如果是同一个格子，更新最后一个历史记录的newValue
-                if (!history.isEmpty() && currentHistoryIndex >= 0) {
+                if (currentHistoryIndex >= 0) {
                     BoardState lastState = history.get(currentHistoryIndex);
                     history.set(currentHistoryIndex, 
                         new BoardState(row, col, lastState.previousValue, value));
@@ -393,21 +511,26 @@ public class GameBoardView extends View {
         invalidate();
     }
 
+    // 获取单元格值
     public String getCellValue(int row, int col) {
         return board[row][col].value;
     }
 
+    // 设置初始格子
     public void setInitialCell(int row, int col, boolean isInitial) {
         board[row][col].isInitial = isInitial;
     }
 
+    // 检查是否为初始格子
     public boolean isInitialCell(int row, int col) {
         return board[row][col].isInitial;
     }
 
+    // 清除棋盘
     public void clearBoard() {
         // 检查是否有非初始格子需要清除
         boolean hasNonInitialValues = false;
+        // 遍历棋盘
         for (int i = 0; i < boardSize; i++) {
             for (int j = 0; j < boardSize; j++) {
                 if (!board[i][j].isInitial && board[i][j].value != null) {
@@ -453,6 +576,7 @@ public class GameBoardView extends View {
         invalidate();
     }
 
+    // 重新计算计数
     private void recalculateCounts() {
         // 重置所有计数
         for (int i = 0; i < boardSize; i++) {
@@ -478,19 +602,31 @@ public class GameBoardView extends View {
         }
     }
 
+    // 设置单元格点击监听器
     public void setOnCellClickListener(OnCellClickListener listener) {
         this.listener = listener;
     }
+    
+    // 设置视图是否启用
+    @Override
+    public void setEnabled(boolean enabled) {
+        super.setEnabled(enabled);
+        // 可以在这里添加视觉反馈，比如改变透明度
+        setAlpha(enabled ? 1.0f : 0.6f);
+    }
 
+    // 单元格点击监听器
     public interface OnCellClickListener {
         void onCellClick(int row, int col);
     }
 
+    // 单元格类
     private static class Cell {
         String value;
         boolean isInitial;
     }
 
+    // 检查行状态
     private HeaderStatus checkRowStatus(int row) {
         int filledCount = 0;
         for (int j = 0; j < boardSize; j++) {
@@ -524,6 +660,7 @@ public class GameBoardView extends View {
         return HeaderStatus.NORMAL;
     }
 
+    // 检查列状态
     private HeaderStatus checkColumnStatus(int col) {
         int filledCount = 0;
         for (int i = 0; i < boardSize; i++) {
@@ -557,6 +694,7 @@ public class GameBoardView extends View {
         return HeaderStatus.NORMAL;
     }
 
+    // 检查三连警告
     private boolean checkTripleWarning(int row, int col) {
         if (board[row][col].value == null) return false;
         
@@ -579,6 +717,7 @@ public class GameBoardView extends View {
         return false;
     }
 
+    // 检查行是否相同
     private boolean isRowSame(int row1, int row2) {
         for (int j = 0; j < boardSize; j++) {
             String val1 = board[row1][j].value;
@@ -590,6 +729,7 @@ public class GameBoardView extends View {
         return true;
     }
 
+    // 检查列是否相同
     private boolean isColumnSame(int col1, int col2) {
         for (int i = 0; i < boardSize; i++) {
             String val1 = board[i][col1].value;
@@ -601,6 +741,7 @@ public class GameBoardView extends View {
         return true;
     }
 
+    // 显示提示效果
     public void showHintEffect(int row, int col) {
         hintPosition[0] = row;
         hintPosition[1] = col;
@@ -616,6 +757,7 @@ public class GameBoardView extends View {
         glowAnimator.setRepeatCount(2);
         glowAnimator.setRepeatMode(ValueAnimator.REVERSE);
         
+        // 添加更新监听器
         glowAnimator.addUpdateListener(animation -> {
             hintGlowRadius = (float) animation.getAnimatedValue();
             invalidate();
@@ -624,6 +766,7 @@ public class GameBoardView extends View {
         // 在动画结束时清除提示效果
         glowAnimator.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override
+            // 在动画结束时清除提示效果
             public void onAnimationEnd(android.animation.Animator animation) {
                 hintPosition[0] = -1;
                 hintPosition[1] = -1;
@@ -632,27 +775,35 @@ public class GameBoardView extends View {
             }
         });
 
+        // 开始动画
         glowAnimator.start();
         hintAnimator = glowAnimator;
     }
 
+    // 检查是否可以撤销
     public boolean canUndo() {
         return currentHistoryIndex > 0 && !history.isEmpty();
     }
 
+    // 检查是否可以重做
     public boolean canRedo() {
         return currentHistoryIndex < history.size() - 1 && !history.isEmpty();
     }
 
+    // 撤销
     public void undo() {
         if (!canUndo()) return;
         
+        // 尝试撤销
         try {
+            // 获取当前历史记录
             BoardState state = history.get(currentHistoryIndex);
             if (state != null) {
+                // 获取行和列
                 int row = state.row;
                 int col = state.col;
                 
+                // 如果行和列都为-1，则清除棋盘
                 if (row == -1 && col == -1) {
                     isRestoringState = true;
                     clearBoard();
@@ -687,6 +838,7 @@ public class GameBoardView extends View {
                         }
                     }
 
+                    // 更新最后修改的格子位置
                     lastModifiedRow = row;
                     lastModifiedCol = col;
                     isRestoringState = false;
@@ -701,13 +853,18 @@ public class GameBoardView extends View {
         invalidate();
     }
 
+    // 重做
     public void redo() {
         if (!canRedo()) return;
         
+        // 尝试重做
         try {
+            // 获取当前历史记录
             currentHistoryIndex++;
             BoardState state = history.get(currentHistoryIndex);
+            // 如果历史记录不为空
             if (state != null) {
+                // 获取行和列
                 int row = state.row;
                 int col = state.col;
                 
@@ -758,12 +915,16 @@ public class GameBoardView extends View {
         invalidate();
     }
 
+    // 恢复状态
     private void restoreState(BoardState state) {
         if (state == null) return;
 
+        // 尝试恢复状态
         try {
+            // 获取行和列
             int row = state.row;
             int col = state.col;
+            // 获取值
             String value = state.previousValue;
 
             // 更新计数
@@ -801,6 +962,7 @@ public class GameBoardView extends View {
         invalidate();
     }
 
+    // 标题状态
     private enum HeaderStatus {
         NORMAL,
         WARNING,
@@ -808,12 +970,14 @@ public class GameBoardView extends View {
         SUCCESS
     }
 
+    // 棋盘状态
     private static class BoardState {
         final int row;
         final int col;
         final String previousValue;
         final String newValue;
 
+        // 构造函数
         BoardState(int row, int col, String previousValue, String newValue) {
             this.row = row;
             this.col = col;
@@ -821,6 +985,7 @@ public class GameBoardView extends View {
             this.newValue = newValue;
         }
 
+        // 重写toString方法
         @NonNull
         @SuppressLint("DefaultLocale")
         @Override
@@ -831,10 +996,11 @@ public class GameBoardView extends View {
     }
 
     private boolean statesAreEqual(Cell[][] currentBoard, BoardState historyState) {
-        // 由于我们现在只比较单个格子的变化，这个方法不再需要
+        // 由于现在只比较单个格子的变化，这个方法不再需要
         return false;
     }
 
+    // 清除历史记录
     public void clearHistory() {
         history.clear();
         currentHistoryIndex = -1;
@@ -843,6 +1009,7 @@ public class GameBoardView extends View {
         lastModifiedCol = -1;
     }
 
+    // 设置棋盘大小
     public void setBoardSize(int size) {
         this.boardSize = size;
         board = new Cell[boardSize][boardSize];
@@ -852,11 +1019,13 @@ public class GameBoardView extends View {
             }
         }
 
+        // 设置新的计数
         rowXCount = new int[boardSize];
         rowOCount = new int[boardSize];
         colXCount = new int[boardSize];
         colOCount = new int[boardSize];
 
+        // 清除历史记录
         history.clear();
         currentHistoryIndex = -1;
         isRestoringState = false;
@@ -864,6 +1033,44 @@ public class GameBoardView extends View {
         lastModifiedCol = -1;
 
         requestLayout();
+        invalidate();
+    }
+    
+    // 添加 setBoard 方法用于设置棋盘状态
+    public void setBoard(int[][] boardData) {
+        if (boardData == null || boardData.length != boardSize || boardData[0].length != boardSize) {
+            return;
+        }
+        
+        // 清除当前棋盘
+        for (int i = 0; i < boardSize; i++) {
+            for (int j = 0; j < boardSize; j++) {
+                board[i][j].value = null;
+                board[i][j].isInitial = false;
+            }
+        }
+        
+        // 设置新的棋盘状态
+        for (int i = 0; i < boardSize; i++) {
+            for (int j = 0; j < boardSize; j++) {
+                if (boardData[i][j] == 1) {
+                    board[i][j].value = "X";
+                } else if (boardData[i][j] == 2) {
+                    board[i][j].value = "O";
+                }
+            }
+        }
+        
+        // 重新计算计数
+        recalculateCounts();
+        
+        // 清除历史记录
+        history.clear();
+        currentHistoryIndex = -1;
+        isRestoringState = false;
+        lastModifiedRow = -1;
+        lastModifiedCol = -1;
+        
         invalidate();
     }
 } 

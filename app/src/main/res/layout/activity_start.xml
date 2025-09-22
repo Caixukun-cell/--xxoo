@@ -1,88 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gradient_background">
+    android:background="@drawable/gradient_background"
+    android:fitsSystemWindows="true">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="32dp"
-        android:gravity="center">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/game_title"
-            android:textSize="36sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:textColor="@color/primary_variant"
-            android:layout_marginBottom="32dp"/>
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center">
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp">
+            <!-- 顶部间距 -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
-            <LinearLayout
+            <!-- 应用标题 -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="24dp">
+                android:text="@string/game_title"
+                android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                android:gravity="center"
+                android:textColor="?attr/colorOnBackground"
+                android:layout_marginBottom="8dp"/>
 
-                <TextView
+            <!-- 副标题 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/game_description"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:gravity="center"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginBottom="48dp"/>
+
+            <!-- 难度选择卡片 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                style="@style/Widget.MyApp.CardView">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/select_difficulty"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:gravity="center"
-                    android:textColor="@color/neutral"
-                    android:layout_marginBottom="24dp"/>
+                    android:orientation="vertical"
+                    android:padding="24dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/easyButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/easy_mode"
-                    android:textSize="18sp"
-                    android:padding="16dp"
-                    android:layout_marginBottom="16dp"
-                    style="@style/Widget.Material3.Button.ElevatedButton"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_difficulty"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:gravity="center"
+                        android:textColor="?attr/colorOnSurface"
+                        android:layout_marginBottom="24dp"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/normalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/normal_mode"
-                    android:textSize="18sp"
-                    android:padding="16dp"
-                    android:layout_marginBottom="16dp"
-                    style="@style/Widget.Material3.Button.ElevatedButton"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/easyButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="@string/easy_mode"
+                        android:layout_marginBottom="12dp"
+                        style="@style/Widget.MyApp.Button.Filled"
+                        app:icon="@android:drawable/ic_media_play"
+                        app:iconGravity="start"
+                        app:backgroundTint="?attr/colorTertiaryContainer"
+                        app:iconTint="?attr/colorOnTertiaryContainer"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/hardButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/hard_mode"
-                    android:textSize="18sp"
-                    android:padding="16dp"
-                    style="@style/Widget.Material3.Button.ElevatedButton"/>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/normalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="@string/normal_mode"
+                        android:layout_marginBottom="12dp"
+                        style="@style/Widget.MyApp.Button.Filled"
+                        app:icon="@android:drawable/ic_media_play"
+                        app:iconGravity="start"
+                        app:backgroundTint="?attr/colorPrimaryContainer"
+                        app:iconTint="?attr/colorOnPrimaryContainer"/>
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/hardButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="@string/hard_mode"
+                        android:layout_marginBottom="24dp"
+                        style="@style/Widget.MyApp.Button.Filled"
+                        app:icon="@android:drawable/ic_media_play"
+                        app:iconGravity="start"
+                        app:backgroundTint="?attr/colorSecondaryContainer"
+                        app:iconTint="?attr/colorOnSecondaryContainer"/>
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/settingsButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/settings"
-            app:icon="@android:drawable/ic_menu_preferences"/>
+                    <!-- 蓝牙对战按钮 -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bluetoothButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="🔵 蓝牙对战"
+                        style="@style/Widget.MyApp.Button.Filled"
+                        app:icon="@android:drawable/stat_sys_data_bluetooth"
+                        app:iconGravity="start"
+                        app:backgroundTint="?attr/colorPrimary"
+                        app:iconTint="?attr/colorOnPrimary"/>
 
-    </LinearLayout>
-</ScrollView> 
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 底部间距 -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 设置按钮 -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/settingsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:text="@string/settings"
+        app:icon="@android:drawable/ic_menu_preferences"
+        app:backgroundTint="?attr/colorSecondaryContainer"
+        app:iconTint="?attr/colorOnSecondaryContainer"
+        app:elevation="6dp"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout> 

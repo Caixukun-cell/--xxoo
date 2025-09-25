@@ -29,27 +29,31 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/game_title"
+                android:text="康思-XXOO"
                 android:textAppearance="?attr/textAppearanceHeadlineLarge"
                 android:gravity="center"
-                android:textColor="?attr/colorOnBackground"
+                android:textColor="#FB9968"
+                android:textStyle="bold"
                 android:layout_marginBottom="8dp"/>
 
-            <!-- 副标题 -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/game_description"
+                android:text="💖 挑战你的智慧，收获满满成就感！🎉"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:gravity="center"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:layout_marginBottom="48dp"/>
 
-            <!-- 难度选择卡片 -->
+            <!-- 🌟 可爱的难度选择卡片 -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="32dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="12dp"
+                android:background="@drawable/cute_card_background"
                 style="@style/Widget.MyApp.CardView">
 
                 <LinearLayout
@@ -61,59 +65,48 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/select_difficulty"
+                        android:text="🎮 选择你的挑战难度 🌟"
                         android:textAppearance="?attr/textAppearanceTitleLarge"
                         android:gravity="center"
                         android:textColor="?attr/colorOnSurface"
+                        android:textStyle="bold"
                         android:layout_marginBottom="24dp"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/easyButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
-                        android:text="@string/easy_mode"
+                        android:text="🌱 简单模式 - 轻松入门"
                         android:layout_marginBottom="12dp"
-                        style="@style/Widget.MyApp.Button.Filled"
-                        app:icon="@android:drawable/ic_media_play"
-                        app:iconGravity="start"
-                        app:backgroundTint="?attr/colorTertiaryContainer"
-                        app:iconTint="?attr/colorOnTertiaryContainer"/>
+                        style="@style/CuteButtonStyle.Mint"
+                        app:iconGravity="start"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/normalButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
-                        android:text="@string/normal_mode"
+                        android:text="🌻 普通模式 - 适中挑战"
                         android:layout_marginBottom="12dp"
-                        style="@style/Widget.MyApp.Button.Filled"
-                        app:icon="@android:drawable/ic_media_play"
-                        app:iconGravity="start"
-                        app:backgroundTint="?attr/colorPrimaryContainer"
-                        app:iconTint="?attr/colorOnPrimaryContainer"/>
+                        style="@style/CuteButtonStyle.Yellow"
+                        app:iconGravity="start"/>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/hardButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
-                        android:text="@string/hard_mode"
+                        android:text="🔥 困难模式 - 极限挑战"
                         android:layout_marginBottom="24dp"
-                        style="@style/Widget.MyApp.Button.Filled"
-                        app:icon="@android:drawable/ic_media_play"
-                        app:iconGravity="start"
-                        app:backgroundTint="?attr/colorSecondaryContainer"
-                        app:iconTint="?attr/colorOnSecondaryContainer"/>
+                        style="@style/CuteButtonStyle.Pink"
+                        app:iconGravity="start"/>
 
-                    <!-- 蓝牙对战按钮 -->
+                    <!-- 🎮 蓝牙对战按钮 -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/bluetoothButton"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
-                        android:text="🔵 蓝牙对战"
-                        style="@style/Widget.MyApp.Button.Filled"
-                        app:icon="@android:drawable/stat_sys_data_bluetooth"
-                        app:iconGravity="start"
-                        app:backgroundTint="?attr/colorPrimary"
-                        app:iconTint="?attr/colorOnPrimary"/>
+                        android:text="💙 蓝牙对战 - 好友PK"
+                        style="@style/CuteButtonStyle.Sky"
+                        app:iconGravity="start"/>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -127,17 +120,16 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 设置按钮 -->
+    <!-- ⚙️ 可爱设置按钮 -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/settingsButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="24dp"
-        android:text="@string/settings"
-        app:icon="@android:drawable/ic_menu_preferences"
-        app:backgroundTint="?attr/colorSecondaryContainer"
-        app:iconTint="?attr/colorOnSecondaryContainer"
-        app:elevation="6dp"/>
+        android:text="⚙️ 设置"
+        app:backgroundTint="@color/cute_lavender"
+        app:elevation="12dp"
+        app:borderWidth="0dp"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout> 

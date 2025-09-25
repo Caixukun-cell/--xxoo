@@ -162,14 +162,14 @@ public class LeaderboardActivity extends AppCompatActivity {
     
     // 重置标签按钮
     private void resetTabButton(Button button) {
-        button.setBackgroundTintList(getColorStateList(android.R.color.darker_gray));
+        button.setBackgroundTintList(getColorStateList(R.color.gray));
         button.setTextColor(getColor(R.color.md_theme_onSecondary));
     }
     
     // 激活标签按钮
     private void activateTabButton(Button button) {
-        button.setBackgroundTintList(getColorStateList(android.R.color.holo_orange_dark));
-        button.setTextColor(getColor(android.R.color.white));
+        button.setBackgroundTintList(getColorStateList(R.color.md_theme_primary));
+        button.setTextColor(getColor(R.color.md_theme_onPrimary));
     }
     
     // 显示加载状态
@@ -225,7 +225,7 @@ public class LeaderboardActivity extends AppCompatActivity {
         TextView tvPlayer = new TextView(this);
         tvPlayer.setText(entry.getPlayerName());
         tvPlayer.setTextSize(16);
-        tvPlayer.setTextColor(getColor(android.R.color.black));
+        tvPlayer.setTextColor(getColor(R.color.md_theme_onSurface));
         tvPlayer.setLayoutParams(new LinearLayout.LayoutParams(0, 
                 LinearLayout.LayoutParams.WRAP_CONTENT, 2f));
         
@@ -233,7 +233,7 @@ public class LeaderboardActivity extends AppCompatActivity {
         TextView tvScore = new TextView(this);
         tvScore.setText(String.format("🎯 %d步 ⏱️ %s", entry.getMoves(), entry.getFormattedTime()));
         tvScore.setTextSize(14);
-        tvScore.setTextColor(getColor(android.R.color.darker_gray));
+        tvScore.setTextColor(getColor(R.color.md_theme_onSurfaceVariant));
         tvScore.setLayoutParams(new LinearLayout.LayoutParams(0, 
                 LinearLayout.LayoutParams.WRAP_CONTENT, 2f));
         
@@ -258,10 +258,10 @@ public class LeaderboardActivity extends AppCompatActivity {
     // 获取排名颜色
     private int getRankColor(int rank) {
         switch (rank) {
-            case 1: return getColor(android.R.color.holo_orange_dark);
-            case 2: return getColor(android.R.color.darker_gray);
-            case 3: return getColor(android.R.color.holo_orange_light);
-            default: return getColor(android.R.color.black);
+            case 1: return getColor(R.color.modern_amber);
+            case 2: return getColor(R.color.gray);
+            case 3: return getColor(R.color.modern_coral);
+            default: return getColor(R.color.md_theme_onSurface);
         }
     }
     
@@ -288,7 +288,7 @@ public class LeaderboardActivity extends AppCompatActivity {
         // 设置空状态文本大小
         emptyView.setTextSize(18);
         // 设置空状态文本颜色
-        emptyView.setTextColor(getColor(android.R.color.darker_gray));
+        emptyView.setTextColor(getColor(R.color.md_theme_onSurfaceVariant));
         // 设置空状态文本居中
         emptyView.setGravity(android.view.Gravity.CENTER);
         // 设置空状态内边距

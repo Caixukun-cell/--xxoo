@@ -1,9 +1,12 @@
 package com.example.myapplication;
 
+import android.Manifest;
+import android.bluetooth.BluetoothDevice;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -15,6 +18,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,7 +34,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-public abstract class BluetoothBattleActivity extends AppCompatActivity implements BluetoothGameService.GameServiceListener {
+public class BluetoothBattleActivity extends AppCompatActivity implements BluetoothGameService.GameServiceListener {
     private static final String TAG = "BluetoothBattleActivity";
     //蓝牙服务
     private BluetoothGameService bluetoothService;
@@ -171,51 +175,7 @@ public abstract class BluetoothBattleActivity extends AppCompatActivity implemen
         setGameControlsEnabled(false);
     }
 
-    /*private boolean isValidMove(int row, int col, int value) {
-        if (gameBoard[row][col] != 0) return false;
-        
-        // 临时放置，检查是否违反规则
-        gameBoard[row][col] = value;
-        boolean valid = true;
-        
-        // 检查行
-        if (hasThreeConsecutive(gameBoard[row]) || countInArray(gameBoard[row], 1) > boardSize/2 || countInArray(gameBoard[row], 2) > boardSize/2) {
-            valid = false;
-        }
 
-        // 检查列
-        if (valid) {
-            int[] column = new int[boardSize];
-            for (int i = 0; i < boardSize; i++) {
-                column[i] = gameBoard[i][col];
-            }
-            if (hasThreeConsecutive(column) || countInArray(column, 1) > boardSize/2 || countInArray(column, 2) > boardSize/2) {
-                valid = false;
-            }
-        }
-        
-        // 恢复原状态
-        gameBoard[row][col] = 0;
-        
-        return valid;
-    }*/
-    
-    /*private boolean hasThreeConsecutive(int[] array) {
-        for (int i = 0; i <= array.length - 3; i++) {
-            if (array[i] != 0 && array[i] == array[i+1] && array[i+1] == array[i+2]) {
-                return true;
-            }
-        }
-        return false;
-    }*/
-    
-    /*private int countInArray(int[] array, int value) {
-        int count = 0;
-        for (int v : array) {
-            if (v == value) count++;
-        }
-        return count;
-    }*/
     
     private void makeMove(int row, int col, int value, boolean isMyMove) {
         gameBoard[row][col] = value;
@@ -418,18 +378,51 @@ public abstract class BluetoothBattleActivity extends AppCompatActivity implemen
     }
     
     @Override
-    public void onChatMessageReceived(String message) {
+    public void onDeviceFound(BluetoothDevice device) {
+        // 在游戏界面中不需要处理设备发现，这个功能在MultiplayerActivity中处理
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            // TODO: Consider calling
+            //    ActivityCompat#requestPermissions
+            // here to request the missing permissions, and then overriding
+            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
+            //                                          int[] grantResults)
+            // to handle the case where the user grants the permission. See the documentation
+            // for ActivityCompat#requestPermissions for more details.
+            return;
+        }
+        Log.d(TAG, "设备发现: " + device.getName() + " (游戏中无需处理)");
+    }
+    
+    @Override
+    public void onGameDataReceived(String data) {
         runOnUiThread(() -> {
             try {
-                JSONObject json = new JSONObject(message);
+                JSONObject json = new JSONObject(data);
                 String type = json.getString("type");
-                String data = json.getString("data");
+                String dataValue = json.getString("data");
                 
-                handleReceivedMessage(type, data);
+                handleReceivedMessage(type, dataValue);
                 
             } catch (JSONException e) {
-                Log.e(TAG, "解析接收消息失败: " + message, e);
+                Log.e(TAG, "解析接收游戏数据失败: " + data, e);
             }
+        });
+    }
+    
+    @Override
+    public void onChatMessageReceived(String message) {
+        runOnUiThread(() -> {
+            // 处理聊天消息显示
+            Log.d(TAG, "收到聊天消息: " + message);
+            // TODO: 实现聊天消息显示逻辑
+        });
+    }
+    
+    @Override
+    public void onError(String error) {
+        runOnUiThread(() -> {
+            statusText.setText("错误: " + error);
+            Log.e(TAG, "蓝牙错误: " + error);
         });
     }
     
@@ -518,14 +511,6 @@ public abstract class BluetoothBattleActivity extends AppCompatActivity implemen
             })
             .setNegativeButton("拒绝", null)
             .show();
-    }
-    
-    @Override
-    public void onError(String error) {
-        runOnUiThread(() -> {
-            Toast.makeText(this, "错误: " + error, Toast.LENGTH_LONG).show();
-            Log.e(TAG, "蓝牙错误: " + error);
-        });
     }
     
     private void showExitDialog() {

@@ -19,7 +19,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@android:color/transparent"
             app:navigationIcon="@android:drawable/ic_menu_close_clear_cancel"
-            app:title="@string/settings"
+            app:title="⚙️ 设置"
             app:titleTextColor="?attr/colorOnBackground"
             app:navigationIconTint="?attr/colorOnBackground"
             style="@style/Widget.MyApp.Toolbar"/>
@@ -37,12 +37,14 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- 主题设置卡片 -->
+            <!-- 🎨 主题设置卡片 -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                style="@style/Widget.MyApp.CardView">
+                app:cardElevation="8dp"
+                app:cardCornerRadius="20dp"
+                android:background="@drawable/cute_card_background">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -53,54 +55,71 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/theme_settings"
-                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:text="🎨 主题设置"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
-                        android:layout_marginBottom="8dp"
-                        android:drawablePadding="12dp"
-                        app:drawableStartCompat="@android:drawable/ic_menu_view"/>
+                        android:layout_marginBottom="8dp"/>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/theme_description"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:text="选择你喜欢的主题外观"
+                        android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="16dp"/>
+                        android:layout_marginBottom="20dp"/>
 
                     <!-- 暗色模式切换 -->
-                    <LinearLayout
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="16dp">
+                        app:cardElevation="4dp"
+                        app:cardCornerRadius="12dp"
+                        android:layout_marginBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/dark_mode"
-                            android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="?attr/colorOnSurface"/>
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:padding="16dp">
 
-                        <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/darkModeSwitch"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="false"/>
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🌙"
+                                android:textSize="24sp"
+                                android:layout_marginEnd="12dp"/>
 
-                    </LinearLayout>
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="暗色模式"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="?attr/colorOnSurface"/>
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/darkModeSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="false"/>
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- 背景颜色设置 -->
+            <!-- 🌈 背景颜色设置 -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                style="@style/Widget.MyApp.CardView">
+                app:cardElevation="8dp"
+                app:cardCornerRadius="20dp"
+                android:background="@drawable/cute_card_background">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -111,64 +130,81 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/background_color"
-                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:text="🌈 背景颜色"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
-                        android:layout_marginBottom="8dp"
-                        android:drawablePadding="12dp"
-                        app:drawableStartCompat="@android:drawable/ic_menu_gallery"/>
+                        android:layout_marginBottom="8dp"/>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/background_description"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:text="选择你最喜欢的背景颜色主题"
+                        android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="16dp"/>
+                        android:layout_marginBottom="20dp"/>
 
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/colorChipGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         app:singleSelection="true"
-                        app:chipSpacingHorizontal="8dp">
+                        app:chipSpacingHorizontal="12dp"
+                        app:chipSpacingVertical="8dp">
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/colorChip1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/color_blue"
+                            android:text="💙 蓝色"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
                             style="@style/Widget.Material3.Chip.Filter"
-                            app:chipBackgroundColor="?attr/colorPrimaryContainer"
-                            app:chipIcon="@android:drawable/ic_menu_view"/>
+                            app:chipBackgroundColor="#E3F2FD"
+                            app:chipStrokeColor="#2196F3"
+                            app:chipStrokeWidth="2dp"
+                            app:chipCornerRadius="16dp"/>
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/colorChip2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/color_green"
+                            android:text="💚 绿色"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
                             style="@style/Widget.Material3.Chip.Filter"
-                            app:chipBackgroundColor="?attr/colorSecondaryContainer"
-                            app:chipIcon="@android:drawable/ic_menu_view"/>
+                            app:chipBackgroundColor="#E8F5E8"
+                            app:chipStrokeColor="#4CAF50"
+                            app:chipStrokeWidth="2dp"
+                            app:chipCornerRadius="16dp"/>
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/colorChip3"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/color_purple"
+                            android:text="💜 紫色"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
                             style="@style/Widget.Material3.Chip.Filter"
-                            app:chipBackgroundColor="?attr/colorTertiaryContainer"
-                            app:chipIcon="@android:drawable/ic_menu_view"/>
+                            app:chipBackgroundColor="#F3E5F5"
+                            app:chipStrokeColor="#9C27B0"
+                            app:chipStrokeWidth="2dp"
+                            app:chipCornerRadius="16dp"/>
+
+
+
                     </com.google.android.material.chip.ChipGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- 背景音乐设置 -->
+            <!-- 🎵 背景音乐设置 -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="80dp"
-                style="@style/Widget.MyApp.CardView">
+                app:cardElevation="8dp"
+                app:cardCornerRadius="20dp"
+                android:background="@drawable/cute_card_background">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -179,20 +215,19 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/background_music"
-                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:text="🎵 背景音乐"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
-                        android:layout_marginBottom="8dp"
-                        android:drawablePadding="12dp"
-                        app:drawableStartCompat="@android:drawable/ic_media_play"/>
+                        android:layout_marginBottom="8dp"/>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/music_description"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:text="让美妙的音乐陪伴你的游戏时光"
+                        android:textSize="14sp"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:layout_marginBottom="16dp"/>
+                        android:layout_marginBottom="20dp"/>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/musicRecyclerView"
@@ -204,53 +239,97 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/addMusicButton"
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
-                        android:text="@string/add_music"
-                        android:layout_marginBottom="20dp"
-                        style="@style/Widget.MyApp.Button"
-                        app:backgroundTint="?attr/colorTertiaryContainer"
-                        app:icon="@android:drawable/ic_input_add"
-                        app:iconGravity="start"/>
+                        android:layout_height="52dp"
+                        android:text="🎶 添加音乐"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="24dp"
+                        style="@style/CuteButtonStyle.Sky"
+                        app:cornerRadius="16dp"/>
 
-                    <!-- 音量控制 -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/music_volume"
-                        android:textAppearance="?attr/textAppearanceBodyLarge"
-                        android:textColor="?attr/colorOnSurface"
-                        android:layout_marginBottom="12dp"
-                        android:drawablePadding="8dp"
-                        app:drawableStartCompat="@android:drawable/ic_lock_silent_mode_off"/>
-
-                    <com.google.android.material.slider.Slider
-                        android:id="@+id/volumeSlider"
+                    <!-- 音量控制卡片 -->
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:valueFrom="0.0"
-                        android:valueTo="1.0"
-                        android:stepSize="0.1"
-                        android:value="0.5"
-                        app:thumbColor="?attr/colorPrimary"
-                        app:trackColorActive="?attr/colorPrimary"
-                        app:trackColorInactive="?attr/colorOutlineVariant"/>
+                        app:cardElevation="4dp"
+                        app:cardCornerRadius="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="12dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🔊"
+                                    android:textSize="20sp"
+                                    android:layout_marginEnd="8dp"/>
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="音量控制"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="?attr/colorOnSurface"/>
+
+                                <TextView
+                                    android:id="@+id/volumeText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="50%"
+                                    android:textSize="14sp"
+                                    android:textColor="?attr/colorPrimary"
+                                    android:textStyle="bold"/>
+
+                            </LinearLayout>
+
+                            <com.google.android.material.slider.Slider
+                                android:id="@+id/volumeSlider"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:valueFrom="0.0"
+                                android:valueTo="1.0"
+                                android:stepSize="0.1"
+                                android:value="0.5"
+                                app:thumbColor="?attr/colorPrimary"
+                                app:trackColorActive="?attr/colorPrimary"
+                                app:trackColorInactive="?attr/colorOutlineVariant"
+                                app:trackHeight="6dp"/>
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 保存设置按钮 -->
+    <!-- 💾 保存设置按钮 -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/saveButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="24dp"
-        android:text="@string/save_settings"
-        app:icon="@android:drawable/ic_menu_save"
-        app:backgroundTint="?attr/colorPrimaryContainer"
-        app:iconTint="?attr/colorOnPrimaryContainer"
-        app:elevation="6dp"/>
+        android:text="💾 保存设置"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="#E8F5E8"
+        app:iconTint="#4CAF50"
+        app:elevation="12dp"
+        app:fabCustomSize="64dp"
+        app:cornerRadius="32dp"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout> 

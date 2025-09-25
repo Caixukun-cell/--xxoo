@@ -156,50 +156,7 @@ public class BluetoothGameService extends Service {
         setState(STATE_CONNECTING);
     }
     
-    // 发送游戏数据
-    public void sendGameData(int row, int col, int value) {
-        try {
-            JSONObject data = new JSONObject();
-            data.put("type", "game_move");
-            data.put("row", row);
-            data.put("col", col);
-            data.put("value", value);
-            data.put("timestamp", System.currentTimeMillis());
-            
-            sendMessage(data.toString());
-        } catch (JSONException e) {
-            Log.e(TAG, "发送游戏数据失败", e);
-        }
-    }
-    
-    // 发送聊天消息
-    public void sendChatMessage(String message) {
-        try {
-            JSONObject data = new JSONObject();
-            data.put("type", "chat");
-            data.put("message", message);
-            data.put("timestamp", System.currentTimeMillis());
-            
-            sendMessage(data.toString());
-        } catch (JSONException e) {
-            Log.e(TAG, "发送聊天消息失败", e);
-        }
-    }
-    
-    // 发送游戏状态
-    public void sendGameState(String gameState) {
-        try {
-            JSONObject data = new JSONObject();
-            data.put("type", "game_state");
-            data.put("state", gameState);
-            data.put("timestamp", System.currentTimeMillis());
-            
-            sendMessage(data.toString());
-        } catch (JSONException e) {
-            Log.e(TAG, "发送游戏状态失败", e);
-        }
-    }
-    
+
     // 发送游戏结果
     public void sendGameResult(String result) {
         Log.d(TAG, "=== 开始发送游戏结果 ===");

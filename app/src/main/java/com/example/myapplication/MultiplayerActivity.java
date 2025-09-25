@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MultiplayerActivity extends AppCompatActivity implements BluetoothGameService.GameServiceListener {
-    // 标签
     private static final String TAG = "MultiplayerActivity";
     //
     // 请求启用蓝牙
@@ -560,8 +559,7 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
                 finish();
             }
         }
-    }
-    
+
     // 启动蓝牙对战界面
     private void startBluetoothBattle() {
         // 检查蓝牙是否可用
@@ -569,24 +567,24 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             Toast.makeText(this, "请先开启蓝牙", Toast.LENGTH_SHORT).show();
             return;
         }
-        
+
         // 启动蓝牙对战界面
         Intent intent = new Intent(this, BluetoothBattleActivity.class);
         intent.putExtra("isHost", true); // 作为主机创建游戏
         intent.putExtra("boardSize", selectedBoardSize); // 传递选择的棋盘大小
         startActivity(intent);
     }
-    
+
     // 重写onDestroy方法
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        
+
         // 如果已绑定服务且蓝牙服务不为空
         if (isServiceBound && bluetoothService != null) {
             // 停止搜索
             bluetoothService.stopDiscovery();
-            
+
             // 如果还没跳转到游戏，或者蓝牙连接已断开，则解绑服务
             if (!hasJumpedToGame || bluetoothService.getConnectionState() != BluetoothGameService.STATE_CONNECTED) {
                 bluetoothService.setGameServiceListener(null);
@@ -599,7 +597,7 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             }
         }
     }
-    
+
     // BluetoothGameService.GameServiceListener 实现
     @SuppressLint("SetTextI18n")
     @Override
@@ -612,7 +610,7 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             // 通知设备列表适配器
             deviceAdapter.notifyItemInserted(deviceList.size() - 1);
             // 如果设备列表大小为1
-            
+
             if (deviceList.size() == 1) {
                 statusText.setText("发现 " + deviceList.size() + " 个设备");
             } else {
@@ -620,13 +618,13 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             }
         }
     }
-    
+
     // 重写onConnectionStateChanged方法
     @Override
     public void onConnectionStateChanged(int state) {
         updateUI(state);
     }
-    
+
     // 重写onGameDataReceived方法
     @SuppressLint("SetTextI18n")
     @Override
@@ -635,17 +633,17 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
         try {
             org.json.JSONObject json = new org.json.JSONObject(data);
             String type = json.getString("type");
-            
+
             if ("game_settings".equals(type)) {
                 int receivedBoardSize = json.getInt("boardSize");
                 Log.d(TAG, "收到游戏设置: " + receivedBoardSize);
-                
+
                 if (!isRoomCreator) {
                     // 只有加入者才使用收到的设置
                     selectedBoardSize = receivedBoardSize;
                     receivedGameSettings = true;
                     Log.d(TAG, "加入者更新难度为: " + selectedBoardSize);
-                    
+
                     // 更新UI显示
                     runOnUiThread(() -> {
                         String difficultyText = getDifficultyText(selectedBoardSize);
@@ -659,12 +657,12 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             Log.e(TAG, "解析游戏设置失败", e);
         }
     }
-    
+
     @Override
     public void onChatMessageReceived(String message) {
         // 在这个界面不需要处理聊天消息
     }
-    
+
     @Override
     public void onError(String error) {
         runOnUiThread(() -> {
@@ -672,4 +670,5 @@ public class MultiplayerActivity extends AppCompatActivity implements BluetoothG
             updateUI(BluetoothGameService.STATE_NONE);
         });
     }
-} 
+}
+    

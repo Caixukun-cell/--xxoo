@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/md_theme_background">
+    android:background="@drawable/gradient_background">
 
     <!-- 顶部状态栏 -->
     <LinearLayout
@@ -13,8 +13,8 @@
         android:orientation="horizontal"
         android:padding="16dp"
         android:gravity="center_vertical"
-        android:background="@color/md_theme_surface"
-        android:elevation="2dp">
+        android:background="@color/cute_lavender"
+        android:elevation="8dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/backButton"
@@ -36,18 +36,18 @@
                 android:id="@+id/statusText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="等待游戏开始..."
+                android:text="🎮 等待游戏开始..."
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="@color/md_theme_onSurface" />
+                android:textColor="#FFFFFF" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/gameInfoText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="回合制 Takuzu 对战"
+                android:text="✨ XXOO对战 - 三子连珠"
                 android:textSize="14sp"
-                android:textColor="@color/md_theme_onSurfaceVariant"
+                android:textColor="#FFFFFF"
                 android:layout_marginTop="4dp" />
 
         </LinearLayout>
@@ -67,18 +67,17 @@
 
     </LinearLayout>
 
-    <!-- 游戏区域 -->
+    <!-- 🎯 可爱游戏区域 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/gameBoardCard"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_margin="16dp"
-        app:cardElevation="8dp"
-        app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="@color/md_theme_surface"
-        app:strokeWidth="2dp"
-        app:strokeColor="@color/md_theme_outline">
+        app:cardElevation="12dp"
+        app:cardCornerRadius="24dp"
+        android:background="@drawable/cute_card_background"
+        app:strokeWidth="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -105,33 +104,25 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/undoButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="撤销"
+                    android:layout_height="44dp"
+                    android:text="↩️ 撤销"
                     android:layout_marginEnd="8dp"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    app:icon="@drawable/ic_undo"
-                    app:iconSize="18dp" />
+                    style="@style/CuteButtonStyle.Mint" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/redoButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="重做"
+                    android:layout_height="44dp"
+                    android:text="↪️ 重做"
                     android:layout_marginEnd="8dp"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    app:icon="@drawable/ic_redo"
-                    app:iconSize="18dp" />
+                    style="@style/CuteButtonStyle.Yellow" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/surrenderButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="投降"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    app:icon="@drawable/ic_flag"
-                    app:iconSize="18dp"
-                    app:iconTint="@color/md_theme_error"
-                    android:textColor="@color/md_theme_error" />
+                    android:layout_height="44dp"
+                    android:text="🏳️ 投降"
+                    style="@style/CuteButtonStyle.Pink" />
 
             </LinearLayout>
 
@@ -139,15 +130,15 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 底部聊天区域 -->
+    <!-- 💬 可爱聊天区域 -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:layout_margin="16dp"
         android:layout_marginTop="0dp"
-        app:cardElevation="4dp"
-        app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="@color/md_theme_surface">
+        app:cardElevation="8dp"
+        app:cardCornerRadius="20dp"
+        android:background="@drawable/cute_card_background">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -158,10 +149,10 @@
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="聊天"
+                android:text="💬 聊天室"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="@color/md_theme_onSurface"
+                android:textColor="#FF6B9D"
                 android:layout_marginBottom="8dp" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -193,11 +184,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/sendChatButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="发送"
-                    style="@style/Widget.Material3.Button"
-                    app:icon="@drawable/ic_send"
-                    app:iconSize="18dp" />
+                    android:layout_height="48dp"
+                    android:text="📤 发送"
+                    style="@style/CuteButtonStyle.Sky" />
 
             </LinearLayout>
 

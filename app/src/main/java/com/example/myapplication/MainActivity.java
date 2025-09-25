@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity implements GameBoardView.OnC
     // 棋盘大小
     private int boardSize;
     // 最大提示次数
-    private static final int MAX_HINTS = 30;
+    private static final int MAX_HINTS = 40;
     // 偏好设置名称
     private static final String PREFS_NAME = "GameSettings";
 
@@ -471,7 +471,7 @@ public class MainActivity extends AppCompatActivity implements GameBoardView.OnC
         }
 
         // 目标初始标记数量
-        int targetInitialCells = (int) (boardSize * boardSize * 0.5); // 30%的棋盘
+        int targetInitialCells = (int) (boardSize * boardSize * 0.4); // 棋盘
         int currentInitialCells = 0;
         
         // 计算当前初始标记数量

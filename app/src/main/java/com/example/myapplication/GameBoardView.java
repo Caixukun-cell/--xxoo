@@ -4,6 +4,7 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
@@ -97,18 +98,18 @@ public class GameBoardView extends View {
 
     // 初始化
     private void init() {
-        // 初始化棋盘背景画笔
-        boardPaint = new Paint();
-        // 设置棋盘背景颜色
-        boardPaint.setColor(ContextCompat.getColor(getContext(), R.color.white));
+        // 初始化棋盘背景画笔 - 现代化设计
+        boardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置棋盘背景颜色为现代青绿色
+        boardPaint.setColor(Color.parseColor("#F8FFFF"));
         boardPaint.setStyle(Paint.Style.FILL);
 
-        // 初始化X画笔
-        xPaint = new Paint();
-        // 设置X颜色
-        xPaint.setColor(ContextCompat.getColor(getContext(), R.color.primary));
-        // 设置X字体大小
-        xPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 24, 
+        // 初始化X画笔 - 现代化设计
+        xPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置X颜色为现代青绿色
+        xPaint.setColor(Color.parseColor("#2C5F5D"));
+        // 设置X字体大小，更大更清晰
+        xPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 28, 
             getResources().getDisplayMetrics()));
         // 设置X对齐方式
         xPaint.setTextAlign(Paint.Align.CENTER);
@@ -116,13 +117,15 @@ public class GameBoardView extends View {
         xPaint.setStyle(Paint.Style.FILL);
         // 设置X粗体
         xPaint.setFakeBoldText(true);
+        // 添加阴影效果
+        xPaint.setShadowLayer(4f, 2f, 2f, Color.parseColor("#80000000"));
 
-        // 初始化O画笔
-        oPaint = new Paint();
-        // 设置O颜色
-        oPaint.setColor(ContextCompat.getColor(getContext(), R.color.secondary));
-        // 设置O字体大小
-        oPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 24,
+        // 初始化O画笔 - 现代化设计
+        oPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置O颜色为现代珊瑚色
+        oPaint.setColor(Color.parseColor("#FF6B6B"));
+        // 设置O字体大小，更大更清晰
+        oPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 28,
             getResources().getDisplayMetrics()));
         // 设置O对齐方式
         oPaint.setTextAlign(Paint.Align.CENTER);
@@ -130,13 +133,15 @@ public class GameBoardView extends View {
         oPaint.setStyle(Paint.Style.FILL);
         // 设置O粗体
         oPaint.setFakeBoldText(true);
+        // 添加阴影效果
+        oPaint.setShadowLayer(4f, 2f, 2f, Color.parseColor("#80000000"));
 
-        // 初始化文本画笔
-        textPaint = new Paint();
-        // 设置文本颜色
-        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.primary_variant));
-        // 设置文本字体大小
-        textPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14,
+        // 初始化文本画笔 - 现代化设计
+        textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置文本颜色为现代青绿色
+        textPaint.setColor(Color.parseColor("#69B0AC"));
+        // 设置文本字体大小，更清晰
+        textPaint.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 16,
             getResources().getDisplayMetrics()));
         // 设置文本对齐方式
         textPaint.setTextAlign(Paint.Align.CENTER);
@@ -144,56 +149,72 @@ public class GameBoardView extends View {
         textPaint.setFakeBoldText(true);
         // 设置文本字体
         textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        // 添加轻微阴影
+        textPaint.setShadowLayer(2f, 1f, 1f, Color.parseColor("#40000000"));
 
-        // 初始化标题画笔
-        headerPaint = new Paint();
-        // 设置标题颜色
-        headerPaint.setColor(ContextCompat.getColor(getContext(), R.color.neutral));
+        // 初始化标题画笔 - 现代化设计
+        headerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置标题颜色为现代青绿色背景
+        headerPaint.setColor(Color.parseColor("#E0F2F1"));
         // 设置标题透明度
-        headerPaint.setAlpha(10); // 降低背景透明度，让文字更醒目
+        headerPaint.setAlpha(120); // 适中的透明度
         // 设置标题样式
         headerPaint.setStyle(Paint.Style.FILL);
 
-        // 初始化边框画笔
-        borderPaint = new Paint();
-        // 设置边框颜色
-        borderPaint.setColor(ContextCompat.getColor(getContext(), R.color.border));
+        // 初始化边框画笔 - 现代化设计
+        borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置边框颜色为现代青绿色
+        borderPaint.setColor(Color.parseColor("#B2DFDB"));
         // 设置边框样式
         borderPaint.setStyle(Paint.Style.STROKE);
-        // 设置边框宽度
-        borderPaint.setStrokeWidth(2f);
+        // 设置边框宽度，更细致
+        borderPaint.setStrokeWidth(3f);
+        // 设置线条连接样式
+        borderPaint.setStrokeJoin(Paint.Join.ROUND);
+        borderPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        // 初始化警告画笔
-        warningPaint = new Paint();
-        // 设置警告颜色
-        warningPaint.setColor(ContextCompat.getColor(getContext(), R.color.warning));
+        // 初始化警告画笔 - 现代化设计
+        warningPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置警告颜色为现代橙色
+        warningPaint.setColor(Color.parseColor("#FFB74D"));
         // 设置警告样式
         warningPaint.setStyle(Paint.Style.STROKE);
-        // 设置警告宽度
-        warningPaint.setStrokeWidth(4f);
+        // 设置警告宽度，更现代
+        warningPaint.setStrokeWidth(5f);
+        // 设置线条样式
+        warningPaint.setStrokeJoin(Paint.Join.ROUND);
+        warningPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        // 初始化危险画笔
-        dangerPaint = new Paint();
-        // 设置危险颜色
-        dangerPaint.setColor(ContextCompat.getColor(getContext(), R.color.danger));
+        // 初始化危险画笔 - 现代化设计
+        dangerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置危险颜色为现代红色
+        dangerPaint.setColor(Color.parseColor("#FF6B6B"));
         // 设置危险样式
         dangerPaint.setStyle(Paint.Style.STROKE);
-        // 设置危险宽度
-        dangerPaint.setStrokeWidth(4f);
+        // 设置危险宽度，更现代
+        dangerPaint.setStrokeWidth(5f);
+        // 设置线条样式
+        dangerPaint.setStrokeJoin(Paint.Join.ROUND);
+        dangerPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        // 初始化成功画笔
-        successPaint = new Paint();
-        // 设置成功颜色
-        successPaint.setColor(ContextCompat.getColor(getContext(), R.color.success));
+        // 初始化成功画笔 - 现代化设计
+        successPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // 设置成功颜色为现代绿色
+        successPaint.setColor(Color.parseColor("#81C784"));
         // 设置成功样式
         successPaint.setStyle(Paint.Style.STROKE);
-        // 设置成功宽度
-        successPaint.setStrokeWidth(4f);
+        // 设置成功宽度，更现代
+        successPaint.setStrokeWidth(5f);
+        // 设置线条样式
+        successPaint.setStrokeJoin(Paint.Join.ROUND);
+        successPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        // 初始化提示发光画笔
-        hintGlowPaint = new Paint();
+        // 初始化提示发光画笔 - 现代化设计
+        hintGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         // 设置提示发光样式
         hintGlowPaint.setStyle(Paint.Style.FILL);
+        // 添加发光效果
+        hintGlowPaint.setShadowLayer(8f, 0f, 0f, Color.parseColor("#4069B0AC"));
 
         // 初始化棋盘
         board = new Cell[boardSize][boardSize];
